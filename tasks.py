@@ -1,4 +1,4 @@
-"""The 12 tasks of RoboDojo Lobotomized Edition: one gripper on a 2D table, numpy only, no physics engine.
+"""The 12 tasks of Benchmax Speedrun: RoboDojo Lobotomized: one gripper on a 2D table, numpy only, no physics engine.
 
 Every task runs as a batch of episodes (one per seed) that move together, so a whole evaluation of all 12 tasks
 takes about a second on a laptop CPU.

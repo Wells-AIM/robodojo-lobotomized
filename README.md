@@ -1,6 +1,6 @@
-# RoboDojo: Lobotomized Edition
+# Benchmax Speedrun: RoboDojo Lobotomized
 
-![RoboDojo vs RoboDojo Lobotomized Edition](assets/meme.png)
+![RoboDojo vs RoboDojo Lobotomized Edition](assets/meme.jpg)
 
 A robot-learning speedrun that runs on a laptop CPU. You train one policy for 12 robot tasks from scripted demonstrations, with a budget of 5e12 training FLOPs. The score is the mean task progress on 300 fixed episodes.
 
@@ -27,6 +27,8 @@ What survives is the part that makes RoboDojo hard: one model has to do memory, 
     python3 make_data.py      # data/demos.npz, 2 MB, 1 s
     python3 eval.py           # reference scores: a gripper that does nothing, random actions
     python3 train.py          # the baseline: about 2 minutes, prints the score
+
+`make_data.py` writes the same file on every machine: sha256 `c05ee5b063f5cfdfecede2d725e01bb3237dbb937fcd20d4f51182108ec65c0c`. If yours differs, your numpy changed the random numbers; report it in an issue.
 
 ## The table
 
