@@ -1,0 +1,17 @@
+{
+  "name": "baseline",
+  "github": "vukrosic",
+  "date": "2026-12-01",
+  "device": "MacBook CPU (M-series), cpu",
+  "version": 1,
+  "score": 0.18,
+  "score_se": 0.02,
+  "success": 0.07,
+  "flops": 4999770000000.0,
+  "counter": "all-ops-v1",
+  "full_count": 4972420000000.0,
+  "eval_flops": 41320500000.0,
+  "train_seconds": 128.8,
+  "params": 76440,
+  "peak_rss_mb": 831
+}

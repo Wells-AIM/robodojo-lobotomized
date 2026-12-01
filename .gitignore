@@ -1,0 +1,5 @@
+data/
+out/
+__pycache__/
+/per_item.json
+.DS_Store

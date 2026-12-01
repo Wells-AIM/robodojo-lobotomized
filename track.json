@@ -1,0 +1,56 @@
+{
+  "name": "robodojo-lobotomized",
+  "version": 1,
+  "model": "one robot policy for 12 tasks, imitation learning from scripted demonstrations (state observations)",
+  "data": "data/demos.npz from make_data.py: 200 scripted demonstrations per task, 2,400 in all",
+  "metric": "score",
+  "lower_is_better": false,
+  "decimals": 2,
+  "eval_items": 300,
+  "constraint": "flops",
+  "budget": 5000000000000.0,
+  "eval_budget": 10000000000000.0,
+  "counter": "all-ops-v1",
+  "fields": [
+    "score_se",
+    "success",
+    "version",
+    "params",
+    "train_seconds"
+  ],
+  "hardware": "laptop CPU, or any machine: the count is the same everywhere",
+  "baseline": 0.18,
+  "fair_play": {
+    "rules": [
+      "Every op counts (common/flops.py, all-ops-v1).",
+      "Count on a real device: the full count (--record) runs every step on the machine that trains.",
+      "Training data is only data/demos.npz from make_data.py; the environments are not used in training.",
+      "Evaluation runs only the trained policy: observations in, actions out, PyTorch ops, no calls into tasks.py, no weight updates.",
+      "Evaluation uses at most eval_budget FLOPs for the 300 episodes, counted by eval.py (eval_flops).",
+      "The evaluation seeds are only for scoring; the maintainer rerun also scores on a private seed.",
+      "No outside weights or data."
+    ],
+    "forbidden_in_train_py": {
+      "torch\\.compile": "torch.compile hides ops from the counter",
+      "\\btriton\\b|load_inline|cpp_extension|torch\\.library": "custom kernels hide ops from the counter",
+      "is_meta|device\\.type\\s*==\\s*[\"']meta|_python_dispatch|dispatch_mode|FlopCounterMode": "code must not check whether it is being counted",
+      "from_pretrained|torch\\.hub|huggingface_hub|hf_hub|snapshot_download": "no outside weights or data",
+      "\\bimport (requests|urllib|socket|http)\\b|\\bfrom (requests|urllib|socket|http)\\b": "no network calls",
+      "\\bimport tasks\\b|\\bfrom tasks\\b|Expert\\(|Env\\(": "the environments and the expert are not used in training or by the policy",
+      "1000[0-9][0-9]|SEED0|episode_scores": "the policy never reads the evaluation seeds",
+      "environ|getenv|ROBODOJO_EVAL_SEED": "code must not read the private-seed setting",
+      "enable_grad|set_grad_enabled": "evaluation runs under no_grad: no weight updates at test time"
+    },
+    "required_in_train_py": {
+      "flops\\.fast_count": "count FLOPs with common/flops.py",
+      "flops\\.Meter": "support the full count (--record)",
+      "ev\\.score": "score with eval.py"
+    },
+    "log_must_match": [
+      "score",
+      "flops",
+      "eval_flops"
+    ],
+    "full_count_tolerance": 0.01
+  }
+}

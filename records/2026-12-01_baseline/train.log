@@ -1,0 +1,10 @@
+device cpu, params 76,440, budget 5e+12 FLOPs, examples 122,715
+FLOPs per step 9.982e+08 (fast count, 0.01s), steps 5009, epochs 5.2
+top ops {"mm": 609746944, "addmm": 306970624, "bmm": 63700992, "clone": 2496512, "sum": 2362368, "mul": 2359296, "add": 2064384, "stack": 884736, "div": 739992, "native_layer_norm": 624896, "native_layer_norm_backward": 606976, "mish": 589824}
+standard ops, fast count is exact
+step 0/5009 loss 1.02822 flops 9.982e+08 time 0s
+step 2000/5009 loss 0.13485 flops 1.997e+12 time 51s
+step 4000/5009 loss 0.09557 flops 3.994e+12 time 102s
+step 5008/5009 loss 0.08546 flops 5e+12 time 129s
+full count 4.972e+12 (-0.55% vs fast) {"total": 4972418975070, "steps": 5009, "step_kinds": 2, "per_step": [992696910, 992849790], "top_ops": {"mm": 3054222442496, "addmm": 1537615855616, "bmm": 319078268928, "clone": 12505028608, "sum": 11833101312, "add": 7386071040, "stack": 4431642624, "div": 3706619928, "native_layer_norm": 3130104064, "native_layer_norm_backward": 3040342784, "mish": 2954428416, "mish_backward": 2954428416}, "unknown_heavy": {}, "nonstandard": {}}
+result {"score": 0.18, "score_se": 0.02, "score_text": "0.18 ± 0.02", "success": 0.07, "dimensions": {"generalization": 0.07, "memory": 0.149, "precision": 0.466, "long-horizon": 0.177, "open": 0.1}, "tasks": {"sort_by_size": 0.1, "arrange_largest_number": 0.11, "sweep_blocks": 0.0, "cover_blocks": 0.38, "press_by_number": 0.067, "swap_blocks": 0.0, "deposit_coin": 0.52, "insert_key": 0.412, "fill_egg_holder": 0.293, "classify_objects": 0.06, "pick_by_language": 0.12, "solve_equation": 0.08}, "eval_flops": 41320500000.0, "eval_seed": "public", "eval_seconds": 1.2, "version": 1, "flops": 4999770000000.0, "counter": "all-ops-v1", "full_count": 4972420000000.0, "budget": 5000000000000.0, "steps": 5009, "params": 76440, "device": "cpu", "train_seconds": 128.8, "peak_rss_mb": 831}
